@@ -75,14 +75,14 @@ export const CardIcon = ({ className = 'w-6 h-6' }: IconProps) => (
 
 export const QuestionMarkCircleIcon = ({ className = 'w-6 h-6' }: IconProps) => (
     <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path fillRule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm11.378-3.917c-.89-1.423-2.593-2.348-4.378-2.348-2.17 0-3.593 1.05-4.5 2.438-.344.526-.685 1.148-.878 1.817a.75.75 0 0 0 1.464.442c.16-.54.443-1.043.742-1.488.942-1.35 2.12-2.062 3.172-2.062 1.34 0 2.41.805 2.868 1.942.49.956.223 2.057-.592 3.14-1.253 1.683-2.11 2.528-2.11 3.833a.75.75 0 0 0 1.5 0c0-1.11.923-2.07 2.118-3.417.822-.924 1.255-2.073 1.002-3.134Z" clipRule="evenodd" />
-      <path d="M12 15.75a.75.75 0 0 1 .75.75v.008c0 .414-.336.75-.75.75h-.008a.75.75 0 0 1-.75-.75v-.008c0-.414.336.75.75.75H12Z" />
+      <path fillRule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm11.378-3.917c-.882 0-1.627.48-1.936 1.252h1.405c.105-.33.441-.552.822-.552.542 0 .914.336.914.818 0 .476-.233.726-.644.972-.37.221-.823.46-1.127.727a.75.75 0 0 0-.272.583v.25a.75.75 0 0 0 1.5 0v-.054c.26-.221.644-.45.922-.663.42-.32.83-.693.83-1.488 0-.968-.785-1.75-1.75-1.75Z" clipRule="evenodd" />
+      <path d="M12 15.75a.75.75 0 0 1 .75.75v.008c0 .414-.336.75-.75.75s-.75-.336-.75-.75v-.008a.75.75 0 0 1 .75-.75Z" />
     </svg>
 );
 
 export const LockClosedIcon = ({ className = 'w-6 h-6' }: IconProps) => (
     <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path fillRule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clipRule="evenodd" />
+      <path fillRule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3A5.25 5.25 0 0 0 12 1.5Zm-3.75 5.25v3a.75.75 0 0 0 1.5 0v-3a3.75 3.75 0 1 1 7.5 0v3a.75.75 0 0 0 1.5 0v-3A5.25 5.25 0 0 0 12 1.5a5.25 5.25 0 0 0-5.25 5.25Z" clipRule="evenodd" />
     </svg>
 );
 
@@ -93,14 +93,19 @@ export const LogoutIcon = ({ className = 'w-6 h-6' }: IconProps) => (
 );
 
 export const ClockIcon = ({ className = 'w-6 h-6' }: IconProps) => (
-    <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 20 20" fill="currentColor">
-        <path fillRule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z" clipRule="evenodd" />
+    <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path fillRule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" clipRule="evenodd" />
     </svg>
 );
 
 export const ChatBubbleIcon = ({ className = 'w-6 h-6' }: IconProps) => (
     <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path fillRule="evenodd" d="M4.804 21.644A6.707 6.707 0 0 0 8.798 23.1a3.75 3.75 0 0 1 3.75-3.75h3.75a3.75 3.75 0 0 1 3.75 3.75 6.707 6.707 0 0 0 3.994-1.456.75.75 0 0 0-.39-1.32c-1.631-.42-2.613-1.89-2.613-3.413v-2.338c0-2.343-1.909-4.25-4.25-4.25h-5.5c-2.341 0-4.25 1.907-4.25 4.25v2.338c0 1.523-.982 2.993-2.613 3.413a.75.75 0 0 0-.39 1.32Z" clipRule="evenodd" />
-      <path d="M12 1.5c-4.555 0-8.25 3.523-8.25 7.875s3.695 7.875 8.25 7.875 8.25-3.523 8.25-7.875S16.555 1.5 12 1.5Z" />
+        <path fillRule="evenodd" d="M4.804 21.644A6.707 6.707 0 0 0 6 21.75a6.75 6.75 0 0 0 6.75-6.75v-2.5a.75.75 0 0 1 1.5 0v2.5a8.25 8.25 0 0 1-8.25 8.25c-1.255 0-2.455-.285-3.57-.804a.75.75 0 0 1 .374-1.366ZM12 2.25a6.75 6.75 0 0 0-6.75 6.75v2.5a.75.75 0 0 1-1.5 0v-2.5A8.25 8.25 0 0 1 12 1.5a8.25 8.25 0 0 1 8.25 8.25v8.69a.75.75 0 0 1-1.5 0V9A6.75 6.75 0 0 0 12 2.25Z" clipRule="evenodd" />
+    </svg>
+);
+
+export const SearchIcon = ({ className = 'w-5 h-5' }: IconProps) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 20 20" fill="currentColor">
+      <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clipRule="evenodd" />
     </svg>
 );

@@ -1,5 +1,5 @@
-import React from 'react';
-import { PhoneIcon, ChatBubbleIcon } from './icons';
+import React, { useState } from 'react';
+import { PhoneIcon, ChatBubbleIcon, SearchIcon } from './icons';
 import { Service } from '../App';
 import { Screen } from '../types';
 
@@ -67,6 +67,8 @@ interface HomeScreenProps {
 }
 
 const HomeScreen: React.FC<HomeScreenProps> = ({ onBookService, onViewServiceDetails, setActiveScreen }) => {
+    const [searchQuery, setSearchQuery] = useState('');
+
     const transparentNailDesigns = [
       {
         name: 'Chrome French sang trọng',
@@ -89,6 +91,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onBookService, onViewServiceDet
         imageUrl: 'https://i.pinimg.com/564x/a0/43/d7/a043d7c3f3d7905118774f3b6470a7e6.jpg',
       },
     ];
+
+    const filteredServices = services.filter(service =>
+        service.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
     return (
         <div className="bg-gray-50 min-h-full relative">
@@ -119,7 +125,22 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onBookService, onViewServiceDet
                 </div>
             </div>
 
-            <div className="relative pt-12">
+            <div className="px-4 pt-8">
+                <div className="relative">
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                        <SearchIcon className="h-5 w-5 text-gray-400" />
+                    </div>
+                    <input
+                        type="text"
+                        placeholder="Tìm kiếm dịch vụ..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="block w-full rounded-md border-0 bg-white py-2.5 pl-10 pr-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm"
+                    />
+                </div>
+            </div>
+
+            <div className="relative pt-4">
                 <img src="https://picsum.photos/400/200" alt="Nail banner" className="w-full h-32 object-cover" />
                  <div className="absolute inset-0 bg-black bg-opacity-10 flex flex-col justify-center items-start p-4">
                     <h2 className="text-white text-xl font-bold shadow-sm">Dưỡng móng tay</h2>
@@ -136,22 +157,28 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onBookService, onViewServiceDet
             <div className="p-4">
                  <h3 className="text-lg font-bold text-gray-800 mb-4">Dịch vụ nổi bật</h3>
                  <div className="space-y-3">
-                    {services.map((service) => (
-                        <div key={service.name} onClick={() => onViewServiceDetails(service)} className="bg-white rounded-lg shadow p-4 flex items-center justify-between transition-transform duration-200 hover:scale-[1.02] cursor-pointer">
-                            <div className="flex items-center">
-                                <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-xl mr-4">{service.icon}</div>
-                                <div>
-                                    <p className="font-semibold text-gray-800">{service.name}</p>
-                                    <p className="text-sm text-indigo-600 font-medium">{service.price}</p>
+                    {filteredServices.length > 0 ? (
+                        filteredServices.map((service) => (
+                            <div key={service.name} onClick={() => onViewServiceDetails(service)} className="bg-white rounded-lg shadow p-4 flex items-center justify-between transition-transform duration-200 hover:scale-[1.02] cursor-pointer">
+                                <div className="flex items-center">
+                                    <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-xl mr-4">{service.icon}</div>
+                                    <div>
+                                        <p className="font-semibold text-gray-800">{service.name}</p>
+                                        <p className="text-sm text-indigo-600 font-medium">{service.price}</p>
+                                    </div>
+                                </div>
+                                <div 
+                                    className="bg-indigo-500 text-white text-xs font-bold py-2 px-4 rounded-full hover:bg-indigo-600 active:bg-indigo-700 transition-colors"
+                                >
+                                    Chi tiết
                                 </div>
                             </div>
-                            <div 
-                                className="bg-indigo-500 text-white text-xs font-bold py-2 px-4 rounded-full hover:bg-indigo-600 active:bg-indigo-700 transition-colors"
-                            >
-                                Chi tiết
-                            </div>
+                        ))
+                    ) : (
+                        <div className="text-center py-8 px-4 bg-white rounded-lg shadow">
+                            <p className="text-gray-500">Không tìm thấy dịch vụ nào phù hợp.</p>
                         </div>
-                    ))}
+                    )}
                 </div>
             </div>
 
